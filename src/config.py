@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -23,7 +23,20 @@ class Settings(BaseSettings):
 
     qdrant_url: str = Field(default="http://localhost:6333", min_length=1)
     qdrant_api_key: str | None = None
-    qdrant_collection: str = Field(default="docforge-pages", min_length=1)
+    qdrant_collection_name: str = Field(
+        default="docforge-pages",
+        min_length=1,
+        validation_alias=AliasChoices(
+            "DOCFORGE_QDRANT_COLLECTION_NAME",
+            "DOCFORGE_QDRANT_COLLECTION",
+        ),
+    )
+
+    colpali_model_name: str = Field(
+        default="vidore/colqwen2-v1.0",
+        min_length=1,
+    )
+    compute_device: str = Field(default="cpu", min_length=1)
 
     data_dir: Path = Path("data")
     corpus_dir: Path = Path("data/corpus")

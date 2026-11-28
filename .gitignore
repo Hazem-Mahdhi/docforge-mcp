@@ -21,5 +21,6 @@ huggingface/
 # Generated exports & temporary files
 data/exports/*
 !data/exports/.gitkeep
+data/processed_pages/
 *.log
 .DS_Store
