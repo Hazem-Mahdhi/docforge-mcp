@@ -12,9 +12,16 @@ user-provided information to generate cited, editable corporate documents.
 - **Inference configuration:** [src/config.py](./src/config.py) uses
   `pydantic-settings` to load typed settings from environment variables or
   `.env`. The OpenAI client connects to that configured local endpoint.
-- **Planned application layers:** visual document indexing and retrieval,
-  FastMCP tools for document operations, Pydantic schemas for generated
-  content, and a LangGraph workflow for section-by-section drafting and review.
+- **Document ingestion and retrieval:** ColQwen2 visual page indexing and
+  Qdrant MaxSim retrieval.
+- **MCP tools:** [src/mcp_server/server.py](./src/mcp_server/server.py) exposes
+  corpus search, visual page inspection, Word template listing and rendering,
+  plus the `templates://catalog` resource.
+- **Document generation:** [src/mcp_server/docx_engine.py](./src/mcp_server/docx_engine.py)
+  renders deterministic Word templates and can highlight AI-generated fields
+  for human review.
+- **Planned orchestration:** a LangGraph workflow for section-by-section
+  drafting and review.
 
 ## Prerequisites
 
@@ -52,6 +59,12 @@ Stop the infrastructure when finished:
 
 ```bash
 docker compose down
+```
+
+Run the MCP server over standard input/output for an MCP-compatible client:
+
+```bash
+uv run python -m src.mcp_server.server
 ```
 
 ## Tests
