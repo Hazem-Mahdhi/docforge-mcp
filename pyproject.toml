@@ -7,6 +7,8 @@ dependencies = [
     "colpali-engine>=0.3.18",
     "docxtpl>=0.20.2",
     "httpx>=0.29.0",
+    "langchain-core>=1.8.5",
+    "langgraph>=1.2.25",
     "mcp<2",
     "openai>=3.60.0",
     "pdf2image>=1.17.1",

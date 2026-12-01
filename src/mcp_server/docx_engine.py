@@ -102,6 +102,21 @@ class DocxTemplateEngine:
             self._highlight_ai_values(output_path, ai_values)
         return output_path
 
+    def render(
+        self,
+        template_name: str,
+        context: dict[str, Any],
+        output_filename: str,
+        highlight_ai_fields: bool = True,
+    ) -> Path:
+        """Render a template using the validated deterministic renderer."""
+        return self.render_template(
+            template_name=template_name,
+            context=context,
+            output_filename=output_filename,
+            highlight_ai_fields=highlight_ai_fields,
+        )
+
     def _template_path(self, template_name: str) -> Path:
         relative_path = Path(template_name)
         if (

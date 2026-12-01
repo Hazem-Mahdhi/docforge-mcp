@@ -20,8 +20,9 @@ user-provided information to generate cited, editable corporate documents.
 - **Document generation:** [src/mcp_server/docx_engine.py](./src/mcp_server/docx_engine.py)
   renders deterministic Word templates and can highlight AI-generated fields
   for human review.
-- **Planned orchestration:** a LangGraph workflow for section-by-section
-  drafting and review.
+- **Document orchestration:** [src/agent/graph.py](./src/agent/graph.py) plans
+  template fields, retrieves evidence, drafts sections with structured outputs,
+  audits inline citations, and renders review-ready documents.
 
 ## Prerequisites
 
